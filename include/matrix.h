@@ -17,4 +17,8 @@ Matrix matrix_transpose(Matrix m);
 void print_matrix(Matrix m); 
 Matrix matrix_from_array(double* data, int rows, int cols);
 
+// проект собрался благодаря этой строчке
 double matrix_sum(const Matrix& m);   // сумма всех элементов
+
+// Индивидуальное задание: транспорирование матрицы
+Matrix matrix_transpose(Matrix m);

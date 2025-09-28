@@ -42,3 +42,45 @@ free_matrix(A);
 free_matrix(B); 
 free_matrix(C); 
 }
+
+// ИНДИВИДУАЛЬНОЕ ЗАДАНИЕ: тесты транспонирования
+TEST(MatrixTest, TransposeRegular) {
+    // исходная 2×3 матрица
+    Matrix A = create_matrix(2, 3);
+    double vals[6] = {1, 2, 3, 4, 5, 6};
+    for (int i = 0; i < 2; i++)
+        for (int j = 0; j < 3; j++)
+            A.data[i][j] = vals[i * 3 + j];
+
+    Matrix At = matrix_transpose(A);
+    // ожидаемая 3×2 матрица
+    EXPECT_DOUBLE_EQ(At.data[0][0], 1);
+    EXPECT_DOUBLE_EQ(At.data[0][1], 4);
+    EXPECT_DOUBLE_EQ(At.data[1][0], 2);
+    EXPECT_DOUBLE_EQ(At.data[1][1], 5);
+    EXPECT_DOUBLE_EQ(At.data[2][0], 3);
+    EXPECT_DOUBLE_EQ(At.data[2][1], 6);
+
+    free_matrix(A);
+    free_matrix(At);
+}
+
+TEST(MatrixTest, TransposeSingleElement) {
+    Matrix A = create_matrix(1, 1);
+    A.data[0][0] = 7.5;
+    Matrix At = matrix_transpose(A);
+    EXPECT_DOUBLE_EQ(At.data[0][0], 7.5);
+    free_matrix(A);
+    free_matrix(At);
+}
+
+TEST(MatrixTest, TransposeSquare) {
+    Matrix A = create_matrix(2, 2);
+    A.data[0][0] = 1; A.data[0][1] = 2;
+    A.data[1][0] = 3; A.data[1][1] = 4;
+    Matrix At = matrix_transpose(A);
+    EXPECT_DOUBLE_EQ(At.data[0][1], 3); // проверяем симметричность
+    EXPECT_DOUBLE_EQ(At.data[1][0], 2);
+    free_matrix(A);
+    free_matrix(At);
+}

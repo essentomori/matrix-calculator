@@ -97,3 +97,17 @@ double matrix_sum(const Matrix& m)
             s += m.data[i][j];
     return s;
 }
+
+//Matrix matrix_transpose(Matrix m)
+//{
+//    // создаём новую матрицу с "перевёрнутыми" размерами
+//    Matrix t = create_matrix(m.cols, m.rows);
+//
+//    // копируем элементы
+//    for (int i = 0; i < m.rows; ++i)
+//        for (int j = 0; j < m.cols; ++j)
+//            t.data[j][i] = m.data[i][j];
+//
+//    return t;
+//}
+
